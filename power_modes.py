@@ -437,7 +437,8 @@ CPU_LIMITS = {
     "supereco": (30,   5,    PERF_BOOST_DISABLED, 1400, 100, 50,          0),
     "eco":      (60,   5,    PERF_BOOST_DISABLED, 0,    70,  100,         100),
     "balanced": (100,  5,    PERF_BOOST_ENABLED,  0,    50,  100,         100),
-    "boost":    (100,  5,    PERF_BOOST_AGGRESSIVE, 0,  0,   100,         100),
+    # EPP 0 + turbo agressivo deixava a CPU quente até parada e a ventoinha sempre alta
+    "boost":    (100,  5,    PERF_BOOST_ENABLED,  0,    25,  100,         100),
 }
 
 
@@ -477,7 +478,7 @@ def set_cooling_profile(profile: str) -> bool:
     elif profile == "balanced":
         policy, max_state, boost_mode = COOLING_POLICY_PASSIVE, 100, PERF_BOOST_ENABLED
     else:
-        policy, max_state, boost_mode = COOLING_POLICY_ACTIVE, 100, PERF_BOOST_AGGRESSIVE
+        policy, max_state, boost_mode = COOLING_POLICY_ACTIVE, 100, PERF_BOOST_ENABLED
 
     ok1 = _set_processor_setting(SETTING_SYSTEM_COOLING_POLICY, policy)
     ok2 = _set_processor_setting(SETTING_MAX_PROCESSOR_STATE, max_state)
